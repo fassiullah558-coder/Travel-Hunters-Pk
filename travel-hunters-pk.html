@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Hunters.PK — Explore Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:   #1a3a2a;
+  --pine:     #2d5c3f;
+  --sage:     #4e8a60;
+  --gold:     #c8972a;
+  --gold-lt:  #f0c050;
+  --cream:    #fdf8ef;
+  --sand:     #e8dcc8;
+  --night:    #0d1f16;
+  --text:     #1a2218;
+  --text2:    #4a5c48;
+  --muted:    #7a8c78;
+  --white:    #ffffff;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;transition:all 0.3s}
+nav.scrolled{background:rgba(13,31,22,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 24px rgba(0,0,0,0.3)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);line-height:1}
+.nav-logo-text span{color:var(--gold-lt);font-style:italic}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--gold-lt)}
+.nav-cta{background:var(--gold);color:var(--night);padding:9px 22px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0.03em;transition:all 0.2s}
+.nav-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s}
+
+/* ─── HERO ─── */
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d1f16 0%,#1a3a2a 40%,#2d5c3f 100%);z-index:0}
+
+/* Mountain silhouette SVG overlay */
+.hero-mountains{position:absolute;bottom:0;left:0;right:0;z-index:1;pointer-events:none}
+
+/* Decorative orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;pointer-events:none}
+.orb-1{width:500px;height:500px;background:var(--sage);top:-100px;right:-100px}
+.orb-2{width:300px;height:300px;background:var(--gold);bottom:100px;left:10%}
+
+.hero-content{position:relative;z-index:2;padding:0 5%;max-width:760px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,151,42,0.15);border:1px solid rgba(200,151,42,0.35);border-radius:99px;padding:5px 14px;margin-bottom:28px}
+.hero-eyebrow span{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold-lt);letter-spacing:0.12em;text-transform:uppercase}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-lt);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;color:var(--white);line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px}
+.hero h1 em{color:var(--gold-lt);font-style:italic}
+.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:rgba(255,255,255,0.65);line-height:1.7;max-width:520px;margin-bottom:40px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--night);padding:14px 32px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.04em;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,151,42,0.4)}
+.btn-outline{border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:14px 28px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:var(--gold-lt);color:var(--gold-lt)}
+
+.hero-stats{position:absolute;bottom:48px;right:5%;z-index:2;display:flex;gap:32px}
+.stat{text-align:right}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--white);line-height:1}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-top:3px}
+
+/* ─── SECTION BASE ─── */
+section{padding:96px 5%}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--gold)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--forest)}
+.section-sub{font-size:15px;color:var(--text2);line-height:1.7;max-width:520px;margin-top:12px;font-weight:300}
+
+/* ─── DESTINATIONS ─── */
+.destinations{background:var(--cream)}
+.dest-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:20px;flex-wrap:wrap}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:16px}
+.dest-card{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;group}
+.dest-card:first-child{grid-column:span 2;height:380px}
+.dest-card:not(:first-child){height:260px}
+.dest-img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block}
+.dest-card:hover .dest-img{transform:scale(1.07)}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,31,22,0.88) 0%,rgba(13,31,22,0.1) 50%,transparent 100%);transition:opacity 0.3s}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.dest-region{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-lt);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px}
+.dest-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);line-height:1.2}
+.dest-card:first-child .dest-name{font-size:2.2rem}
+.dest-meta{display:flex;align-items:center;gap:12px;margin-top:8px}
+.dest-tag{background:rgba(200,151,42,0.25);border:1px solid rgba(200,151,42,0.4);color:var(--gold-lt);font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500}
+.dest-duration{font-size:12px;color:rgba(255,255,255,0.6);font-family:'DM Mono',monospace}
+
+/* Destination placeholder gradients */
+.bg-hunza{background:linear-gradient(135deg,#1a4a5a 0%,#2d7a8a 40%,#4aafb0 100%)}
+.bg-skardu{background:linear-gradient(135deg,#1a2a4a 0%,#2d4a7a 50%,#4a6aaa 100%)}
+.bg-swat{background:linear-gradient(135deg,#1a3a1a 0%,#2d6a2d 50%,#4a9a4a 100%)}
+.bg-lahore{background:linear-gradient(135deg,#3a2a1a 0%,#6a4a2d 50%,#aa7a4a 100%)}
+.bg-fairy{background:linear-gradient(135deg,#2a1a3a 0%,#4a2d6a 50%,#7a4aaa 100%)}
+
+/* Illustration overlays */
+.dest-card .scene{position:absolute;inset:0;overflow:hidden}
+
+/* ─── PACKAGES ─── */
+.packages{background:var(--forest)}
+.packages .section-eyebrow{color:var(--gold-lt)}
+.packages .section-eyebrow::after{background:var(--gold-lt)}
+.packages .section-title{color:var(--white)}
+.packages .section-sub{color:rgba(255,255,255,0.55)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.pkg-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;overflow:hidden;transition:all 0.3s;position:relative}
+.pkg-card:hover{transform:translateY(-6px);border-color:rgba(200,151,42,0.4);background:rgba(255,255,255,0.08)}
+.pkg-card.featured{border-color:rgba(200,151,42,0.5);background:rgba(200,151,42,0.07)}
+.pkg-badge{position:absolute;top:16px;right:16px;background:var(--gold);color:var(--night);font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:0.06em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.pkg-header{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pkg-icon{font-size:56px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.3))}
+.pkg-body{padding:24px}
+.pkg-region{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-lt);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
+.pkg-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.3}
+.pkg-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;margin-bottom:20px;font-weight:300}
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:24px}
+.pkg-features li{font-size:12px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px}
+.pkg-features li::before{content:'✓';color:var(--gold-lt);font-weight:700;font-size:11px;flex-shrink:0}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between}
+.pkg-price{display:flex;flex-direction:column;gap:2px}
+.pkg-price-from{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.pkg-price-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold-lt)}
+.pkg-price-per{font-size:11px;color:rgba(255,255,255,0.35);font-weight:300}
+.pkg-btn{background:var(--gold);color:var(--night);padding:9px 18px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;transition:all 0.2s;letter-spacing:0.03em}
+.pkg-btn:hover{background:var(--gold-lt);transform:translateY(-1px)}
+
+/* Package header gradients */
+.ph-karakoram{background:linear-gradient(135deg,#0d2030,#1a4560,#2a6080)}
+.ph-heritage{background:linear-gradient(135deg,#2a1a08,#5a3a10,#8a5a20)}
+.ph-fairy{background:linear-gradient(135deg,#1a0d2a,#3a1a5a,#5a2a8a)}
+
+/* ─── WHY US ─── */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:64px}
+.why-visual{position:relative}
+.why-visual-main{border-radius:20px;overflow:hidden;height:460px;background:linear-gradient(135deg,#1a3a2a,#2d5c3f,#4e8a60);display:flex;align-items:center;justify-content:center;font-size:80px}
+.why-visual-badge{position:absolute;bottom:-20px;right:-20px;background:var(--white);border-radius:16px;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:flex;align-items:center;gap:14px;border:1px solid var(--sand)}
+.why-badge-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--forest);line-height:1}
+.why-badge-text{font-size:12px;color:var(--text2);line-height:1.5;font-weight:400;max-width:90px}
+.why-badge-text strong{display:block;color:var(--forest);font-weight:600;font-size:13px}
+.why-points{display:flex;flex-direction:column;gap:28px}
+.why-point{display:flex;gap:18px;align-items:flex-start}
+.why-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--pine),var(--sage));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 12px rgba(45,92,63,0.3)}
+.why-point-title{font-size:15px;font-weight:600;color:var(--forest);margin-bottom:4px}
+.why-point-text{font-size:13px;color:var(--text2);line-height:1.65;font-weight:300}
+
+/* ─── GALLERY STRIP ─── */
+.gallery{background:var(--night);padding:0;overflow:hidden}
+.gallery-track{display:flex;gap:8px;animation:scroll 30s linear infinite;width:max-content;padding:16px 0}
+.gallery-track:hover{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gallery-item{width:240px;height:160px;border-radius:12px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+.gi-1{background:linear-gradient(135deg,#0d2a3a,#1a5a6a)}
+.gi-2{background:linear-gradient(135deg,#1a2a0d,#3a5a1a)}
+.gi-3{background:linear-gradient(135deg,#2a0d1a,#5a1a3a)}
+.gi-4{background:linear-gradient(135deg,#0d1a2a,#1a3a5a)}
+.gi-5{background:linear-gradient(135deg,#2a1a0d,#5a3a1a)}
+.gi-6{background:linear-gradient(135deg,#0d2a1a,#1a5a3a)}
+.gi-7{background:linear-gradient(135deg,#1a0d2a,#3a1a5a)}
+.gi-8{background:linear-gradient(135deg,#2a2a0d,#5a5a1a)}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{background:var(--cream)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.test-card{background:var(--white);border:1px solid var(--sand);border-radius:18px;padding:28px;transition:all 0.2s}
+.test-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.test-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.test-quote{font-size:14px;color:var(--text2);line-height:1.7;font-weight:300;font-style:italic;margin-bottom:20px;position:relative;padding-left:18px}
+.test-quote::before{content:'"';position:absolute;left:0;top:-4px;font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);line-height:1}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ta-1{background:linear-gradient(135deg,#2d5c3f,#4e8a60)}
+.ta-2{background:linear-gradient(135deg,#3a2a1a,#6a4a2d)}
+.ta-3{background:linear-gradient(135deg,#1a2a4a,#2d4a7a)}
+.test-name{font-size:13px;font-weight:600;color:var(--forest)}
+.test-loc{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.04em;margin-top:1px}
+
+/* ─── CONTACT ─── */
+.contact{background:linear-gradient(135deg,var(--forest) 0%,var(--night) 100%);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.contact-inner{position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:56px}
+.contact-info{display:flex;flex-direction:column;gap:28px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-item-icon{width:44px;height:44px;border-radius:10px;background:rgba(200,151,42,0.15);border:1px solid rgba(200,151,42,0.3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-item-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px}
+.contact-item-val{font-size:14px;color:var(--white);font-weight:500}
+.contact-item-val a{color:var(--gold-lt);text-decoration:none}
+.contact-item-val a:hover{text-decoration:underline}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.07em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.form-input{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--white);outline:none;transition:border-color 0.2s,background 0.2s;width:100%}
+.form-input:focus{border-color:rgba(200,151,42,0.6);background:rgba(255,255,255,0.1)}
+.form-input::placeholder{color:rgba(255,255,255,0.25)}
+select.form-input option{background:#1a3a2a;color:var(--white)}
+textarea.form-input{resize:vertical;min-height:110px;font-family:'Plus Jakarta Sans',sans-serif}
+.form-submit{background:var(--gold);color:var(--night);padding:13px 32px;border:none;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.04em;transition:all 0.2s;align-self:flex-start}
+.form-submit:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,151,42,0.4)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,0.06);padding:48px 5% 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .nav-logo{margin-bottom:16px;display:inline-flex}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.7;font-weight:300;max-width:280px}
+.footer-col-title{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;font-weight:300}
+.footer-links a:hover{color:var(--gold-lt)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25);font-family:'DM Mono',monospace}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.social-btn:hover{background:rgba(200,151,42,0.2);border-color:rgba(200,151,42,0.4)}
+
+/* ─── MOBILE NAV DRAWER ─── */
+.mobile-menu{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--night);z-index:200;transition:right 0.3s;padding:80px 32px 32px;display:flex;flex-direction:column;gap:24px;border-left:1px solid rgba(255,255,255,0.08)}
+.mobile-menu.open{right:0}
+.mobile-menu a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:16px;font-weight:500;transition:color 0.2s;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.mobile-menu a:hover{color:var(--gold-lt)}
+.mobile-close{position:absolute;top:20px;right:20px;background:none;border:1px solid rgba(255,255,255,0.15);color:var(--white);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;display:none}
+.overlay.open{display:block}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .dest-grid{grid-template-columns:1fr 1fr}
+  .dest-card:first-child{grid-column:span 2}
+  .pkg-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .why-visual{display:none}
+  .test-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .hero-stats{display:none}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:580px){
+  .dest-grid{grid-template-columns:1fr}
+  .dest-card:first-child{grid-column:span 1;height:280px}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🏔️</div>
+    <div class="nav-logo-text">Travel Hunters<span>.PK</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#destinations" onclick="toggleMenu()">Destinations</a>
+  <a href="#packages" onclick="toggleMenu()">Packages</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#contact" onclick="toggleMenu()" style="color:var(--gold-lt);font-weight:700">📅 Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Mountain SVG -->
+  <div class="hero-mountains">
+    <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:220px;display:block">
+      <path d="M0,320 L0,220 L120,140 L240,200 L360,100 L480,180 L600,60 L720,150 L840,40 L960,130 L1080,80 L1200,160 L1320,100 L1440,170 L1440,320 Z" fill="rgba(13,31,22,0.6)"/>
+      <path d="M0,320 L0,260 L180,180 L300,240 L420,160 L540,220 L660,140 L780,210 L900,150 L1020,200 L1140,160 L1260,210 L1440,170 L1440,320 Z" fill="rgba(13,31,22,0.85)"/>
+      <path d="M0,320 L0,300 L240,260 L480,280 L720,250 L960,270 L1200,255 L1440,265 L1440,320 Z" fill="rgba(13,31,22,0.95)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span>Pakistan's #1 Adventure Travel Agency</span>
+    </div>
+    <h1>Discover the<br><em>Wild Heart</em><br>of Pakistan</h1>
+    <p class="hero-sub">From the soaring peaks of the Karakoram to the ancient streets of Lahore — we craft journeys that turn Pakistan's breathtaking landscapes into unforgettable memories.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">🗺️ Explore Packages</a>
+      <a href="#destinations" class="btn-outline">View Destinations</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Travelers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Destinations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="dest-header reveal">
+      <div>
+        <div class="section-eyebrow">Top Destinations</div>
+        <h2 class="section-title">Pakistan's Most<br>Magnificent Places</h2>
+      </div>
+      <a href="#contact" class="btn-primary" style="white-space:nowrap">See All →</a>
+    </div>
+    <div class="dest-grid reveal">
+      <div class="dest-card">
+        <div class="bg-hunza" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px">🏔️</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-region">Gilgit-Baltistan</div>
+          <div class="dest-name">Hunza Valley</div>
+          <div class="dest-meta">
+            <span class="dest-tag">Trekking</span>
+            <span class="dest-tag">Culture</span>
+            <span class="dest-duration">5–7 Days</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="bg-skardu" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🌊</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-region">Gilgit-Baltistan</div>
+          <div class="dest-name">Skardu</div>
+          <div class="dest-meta">
+            <span class="dest-tag">Lakes</span>
+            <span class="dest-duration">4–6 Days</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="bg-swat" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🌲</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-region">Khyber Pakhtunkhwa</div>
+          <div class="dest-name">Swat Valley</div>
+          <div class="dest-meta">
+            <span class="dest-tag">Scenic</span>
+            <span class="dest-duration">3–4 Days</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="bg-lahore" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🕌</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-region">Punjab</div>
+          <div class="dest-name">Lahore</div>
+          <div class="dest-meta">
+            <span class="dest-tag">Heritage</span>
+            <span class="dest-duration">2–3 Days</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="bg-fairy" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🧚</div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-region">Gilgit-Baltistan</div>
+          <div class="dest-name">Fairy Meadows</div>
+          <div class="dest-meta">
+            <span class="dest-tag">Camping</span>
+            <span class="dest-duration">3–5 Days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="reveal">
+      <div class="section-eyebrow">Tour Packages</div>
+      <h2 class="section-title">Curated Experiences<br>for Every Explorer</h2>
+      <p class="section-sub">Carefully crafted itineraries with expert guides, comfortable stays, and seamless logistics — all you have to do is show up.</p>
+    </div>
+    <div class="pkg-grid reveal">
+
+      <div class="pkg-card">
+        <div class="pkg-header ph-karakoram">
+          <div class="pkg-icon">🏔️</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-region">Gilgit-Baltistan · 7 Days</div>
+          <div class="pkg-name">Karakoram Highway Adventure</div>
+          <p class="pkg-desc">Travel the legendary KKH through Hunza, Gojal and the stunning landscapes of the Karakoram range.</p>
+          <ul class="pkg-features">
+            <li>Hotel + guesthouse stays included</li>
+            <li>Private jeep transport</li>
+            <li>Expert local guide</li>
+            <li>All meals included</li>
+          </ul>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+             
+            </div>
+            <a href="#contact" class="pkg-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card featured">
+        <div class="pkg-badge">⭐ Most Popular</div>
+        <div class="pkg-header ph-heritage">
+          <div class="pkg-icon">🕌</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-region">Punjab · Sindh · 5 Days</div>
+          <div class="pkg-name">Cultural Heritage Trail</div>
+          <p class="pkg-desc">Explore Lahore, Mohenjo-daro and the rich Mughal heritage of Pakistan's historic heartland.</p>
+          <ul class="pkg-features">
+            <li>4-star hotel accommodation</li>
+            <li>All monument entry fees</li>
+            <li>Professional historian guide</li>
+            <li>Breakfast & dinner</li>
+          </ul>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+            </div>
+            <a href="#contact" class="pkg-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-header ph-fairy">
+          <div class="pkg-icon">⛺</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-region">Nanga Parbat · 4 Days</div>
+          <div class="pkg-name">Fairy Meadows Camping</div>
+          <p class="pkg-desc">Camp beneath the majestic Nanga Parbat — the world's 9th highest peak — in the magical Fairy Meadows.</p>
+          <ul class="pkg-features">
+            <li>Premium camping gear</li>
+            <li>Campfire evenings</li>
+            <li>Jeep + hiking transport</li>
+            <li>All meals at camp</li>
+          </ul>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+            </div>
+            <a href="#contact" class="pkg-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery">
+  <div class="gallery-track" id="galleryTrack">
+    <div class="gallery-item gi-1">🏔️</div>
+    <div class="gallery-item gi-2">🌿</div>
+    <div class="gallery-item gi-3">🕌</div>
+    <div class="gallery-item gi-4">🌊</div>
+    <div class="gallery-item gi-5">🐪</div>
+    <div class="gallery-item gi-6">⛺</div>
+    <div class="gallery-item gi-7">🌄</div>
+    <div class="gallery-item gi-8">🗿</div>
+    <!-- duplicate for seamless loop -->
+    <div class="gallery-item gi-1">🏔️</div>
+    <div class="gallery-item gi-2">🌿</div>
+    <div class="gallery-item gi-3">🕌</div>
+    <div class="gallery-item gi-4">🌊</div>
+    <div class="gallery-item gi-5">🐪</div>
+    <div class="gallery-item gi-6">⛺</div>
+    <div class="gallery-item gi-7">🌄</div>
+    <div class="gallery-item gi-8">🗿</div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="reveal">
+      <div class="section-eyebrow">Why Travel Hunters</div>
+      <h2 class="section-title">We Know Pakistan<br>Like No One Else</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-visual reveal">
+        <div class="why-visual-main">🗺️</div>
+        <div class="why-visual-badge">
+          <div class="why-badge-num">500+</div>
+          <div class="why-badge-text"><strong>Happy Travelers</strong>across Pakistan</div>
+        </div>
+      </div>
+      <div class="why-points reveal">
+        <div class="why-point">
+          <div class="why-icon">🧭</div>
+          <div>
+            <div class="why-point-title">Expert Local Guides</div>
+            <p class="why-point-text">Our guides are born and raised in the regions they lead. They know every hidden trail, local secret, and cultural nuance — giving you experiences no guidebook can offer.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">🛡️</div>
+          <div>
+            <div class="why-point-title">Safety First, Always</div>
+            <p class="why-point-text">We are fully licensed by the Pakistan Tourism Development Corporation. Every tour includes emergency protocols, satellite communication, and first-aid trained staff.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">💎</div>
+          <div>
+            <div class="why-point-title">Tailored Itineraries</div>
+            <p class="why-point-text">No two journeys are alike. Whether you want a luxury escape or a rugged adventure, we build each trip around your preferences, budget and pace.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">📞</div>
+          <div>
+            <div class="why-point-title">24/7 Support</div>
+            <p class="why-point-text">From the moment you inquire to the moment you return home, our team is available around the clock to assist you with anything you need.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="justify-content:center">Traveler Stories</div>
+      <h2 class="section-title" style="text-align:center">What Our Adventurers Say</h2>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">Travel Hunters.PK made our Hunza trip absolutely seamless. The guide knew every viewpoint, every local chai spot, every shortcut. We felt like insiders, not tourists.</p>
+        <div class="test-author">
+          <div class="test-avatar ta-1">👨</div>
+          <div>
+            <div class="test-name">Ahmed Raza</div>
+            <div class="test-loc">Islamabad, PK</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">Fairy Meadows camping with Travel Hunters was the most magical night of my life. Nanga Parbat glowing at sunrise — I have no words. Absolutely flawless organisation.</p>
+        <div class="test-author">
+          <div class="test-avatar ta-2">👩</div>
+          <div>
+            <div class="test-name">Sara Khan</div>
+            <div class="test-loc">Lahore, PK</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">I've travelled across 30 countries and the Karakoram Highway with these guys was among the top 3 experiences of my life. Pakistan is stunning and Travel Hunters showed us the best of it.</p>
+        <div class="test-author">
+          <div class="test-avatar ta-3">👨</div>
+          <div>
+            <div class="test-name">Bilal Mahmood</div>
+            <div class="test-loc">Karachi, PK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div style="max-width:1100px;margin:0 auto" class="contact-inner">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color:var(--gold-lt)">Get In Touch</div>
+      <h2 class="section-title" style="color:var(--white)">Ready for Your<br>Next Adventure?</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5)">Fill out the form and our team will get back to you within 24 hours with a custom itinerary.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div class="contact-item-label">Email Us</div>
+            <div class="contact-item-val"><a href="mailto:travelhunterspk@gmail.com">travelhunterspk@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Office Hours</div>
+            <div class="contact-item-val">Mon – Sun: 9am – 10pm PKT</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div>
+            <div class="contact-item-label">We Cover</div>
+            <div class="contact-item-val">All of Pakistan · 40+ destinations</div>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <div class="contact-item-label" style="color:rgba(255,255,255,0.4);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">Follow Our Journey</div>
+          <div style="display:flex;gap:10px">
+            <a class="social-btn" href="#" title="Facebook">📘</a>
+            <a class="social-btn" href="#" title="Instagram">📸</a>
+            <a class="social-btn" href="#" title="WhatsApp">💬</a>
+            <a class="social-btn" href="#" title="YouTube">▶️</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">E mail us for Your booking.</label>
+                      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">🏔️</div>
+          <div class="nav-logo-text">Travel Hunters<span>.PK</span></div>
+        </a>
+        <p class="footer-desc">Pakistan's most passionate travel company — built by explorers, for explorers. We exist to show the world how extraordinary our country truly is.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Destinations</div>
+        <ul class="footer-links">
+          <li><a href="#">Hunza Valley</a></li>
+          <li><a href="#">Skardu</a></li>
+          <li><a href="#">Fairy Meadows</a></li>
+          <li><a href="#">Swat Valley</a></li>
+          <li><a href="#">Naran Kaghan</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Packages</div>
+        <ul class="footer-links">
+          <li><a href="#">Karakoram Highway</a></li>
+          <li><a href="#">Heritage Trail</a></li>
+          <li><a href="#">Camping Tours</a></li>
+          <li><a href="#">Family Trips</a></li>
+          <li><a href="#">Custom Tours</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Guides</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="mailto:travelhunterspk@gmail.com">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Travel Hunters.PK · All rights reserved · travelhunterspk@gmail.com</div>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" title="Facebook">📘</a>
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// FORM SUBMIT
+function handleSubmit(btn){
+  btn.textContent='✅ Sent! We\'ll be in touch soon.';
+  btn.style.background='#2d5c3f';
+  btn.style.color='#fff';
+  btn.disabled=true;
+}
+</script>
+</body>
+</html>
